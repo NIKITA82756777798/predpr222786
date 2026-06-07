@@ -1,0 +1,486 @@
+:root {
+    --panel: #2b2f3b;
+    --border: #444;
+    --red: #c62828;
+    --yellow: #ffcc00;
+    --green: #4caf50;
+    --text: #e0e0e0;
+    --terminal-bg: #0f0f12;
+}
+
+body {
+    background: #121215;
+    color: #ccc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Навигация и Шапка --- */
+header {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.badge {
+    background: var(--red);
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav.nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--yellow);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* --- Контейнер и Секции --- */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    animation: fadeInUp 0.6s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    color: var(--red);
+    border-left: 5px solid var(--red);
+    padding-left: 10px;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+}
+
+/* --- Отчеты и статусы --- */
+.report-box {
+    background: #1a1d22;
+    border-left: 3px solid var(--yellow);
+    padding: 1rem;
+    margin: 1rem 0;
+    color: #ccc;
+}
+
+.status-ok {
+    color: var(--green);
+}
+
+.status-warn {
+    color: var(--yellow);
+}
+
+.status-err {
+    color: var(--red);
+}
+
+/* --- Таблицы --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    border: 1px solid #444;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background: #333;
+    color: var(--yellow);
+}
+
+/* --- Кнопки --- */
+button {
+    background: transparent;
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-right: 6px;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+button:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.support-btn {
+    background: var(--yellow);
+    color: black;
+    border: none;
+    font-weight: bold;
+}
+
+.support-btn:hover {
+    background: #ffcc80;
+    transform: scale(1.05);
+}
+
+/* Большая кнопка внизу */
+.big-report-btn {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 2rem;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--red);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+}
+
+.big-report-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--red), inset 0 0 20px white;
+    background: #ff4d4d;
+}
+
+/* --- Терминал и консоль --- */
+.terminal {
+    background: var(--terminal-bg);
+    color: var(--green);
+    padding: 1rem;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    border: 1px dashed #444;
+    font-family: 'Courier New', monospace;
+}
+
+.voice-interface {
+    margin: 3rem 0;
+}
+
+.terminal-window {
+    background: #0f0f12;
+    border: 2px solid #444;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    color: #ccc;
+}
+
+.window-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.red {
+    background: #c62828;
+    box-shadow: 0 0 5px #c62828;
+}
+
+.yellow {
+    background: #ffcc00;
+    box-shadow: 0 0 5px #ffcc00;
+}
+
+.green {
+    background: #4caf50;
+    box-shadow: 0 0 5px #4caf50;
+}
+
+.prompt {
+    color: var(--green);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* --- Статистика (Grid) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-left: 4px solid var(--red);
+}
+
+.label {
+    display: block;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* --- Монитор и прогресс бар --- */
+.monitor-panel {
+    background: #1e212b;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+#main-progress {
+    height: 20px;
+    background: var(--green);
+    width: 75%;
+    transition: width 2s ease;
+}
+
+/* --- Секретные файлы (Grid карточек) --- */
+.secret-files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.file-card {
+    background: #22252b;
+    border: 1px solid #444;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.file-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--yellow);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: scan 2s infinite;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* --- Модальное окно --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1a1d22;
+    padding: 25px;
+    border: 1px solid var(--border);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    border-left: 5px solid var(--red);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+/* --- Флаг СССР --- */
+.ah-archive-section {
+    margin: 40px 0;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.ussr-flag-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.ussr-flag {
+    width: 120px;
+    height: 80px;
+    background-color: #cc0000;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.hammer-and-sickle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    line-height: 1;
+    color: yellow;
+}
+
+.facts-grid {
+    flex: 1;
+    min-width: 250px;
+}
+
+.fact-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    margin-bottom: 8px;
+    border-left: 2px solid var(--yellow);
+    font-size: 0.9rem;
+}
+
+/* --- Фоновые логи (Log Wall) --- */
+#log-wall {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.log-line {
+    font-family: 'Courier New', monospace;
+    /* ИСПРАВЛЕНО: было #111 (черный на черном), теперь светло-серый */
+    color: #555;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0.4;
+    margin-bottom: -1.2rem;
+    animation: scroll-up 15s linear infinite;
+}
+
+@keyframes scroll-up {
+    0% {
+        transform: translateY(100vh);
+    }
+
+    100% {
+        transform: translateY(-20vh);
+    }
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .ussr-flag-wrapper {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

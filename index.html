@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Предприятие 3826: Архив и Справки</title>
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1 data-text="ПРЕДПРИЯТИЕ 3826">ПРЕДПРИЯТИЕ 3826</h1>
+            <span class="badge">СЕКРЕТНО: ДОПУСК КРАСНЫЙ</span>
+        </div>
+        <nav class="nav">
+            <a onclick="scrollToSection('intro')">Введение</a>
+            <a onclick="scrollToSection('robots')">Роботы</a>
+            <!-- ИСПРАВЛЕНО: было scrollToSection='tech', стало scrollToSection('tech') -->
+            <a onclick="scrollToSection('tech')">Технологии</a>
+            <a onclick="scrollToSection('survival')">Выживание</a>
+            <a onclick="scrollToSection('terminal')">Терминал</a>
+
+            <!-- Ссылка ведет на существующий файл zeedbeak.html -->
+            <button class="support-btn" onclick="window.location.href='zeedbeak.html'">Подать рапорт</button>
+        </nav>
+    </header>
+    <div style="text-align: center; margin-top: 10px; font-size: 1.5rem; font-weight: bold; color: var(--yellow);">
+        До отключения системы: <span id="countdown-timer"></span>
+    </div>
+
+    <div class="container">
+        <!-- Таймер отключения (скрыт по умолчанию, если нужно показать - раскомментируй JS) -->
+        <div id="shutdown-timer"
+            style="background: #330000; color: var(--red); padding: 10px; text-align: center; margin-bottom: 20px; border-left: 5px solid var(--red); font-family: monospace; display: none;">
+            ⚠️ ВНИМАНИЕ: СИСТЕМА НА ГРАНИ ОТКЛЮЧЕНИЯ ⚠️<br>
+            До полного сбоя: <span id="time-left" style="font-weight:bold; font-size:1.2em;">05:00</span>
+        </div>
+
+        <section id="intro" class="fade-in">
+            <h2>ВВЕДЕНИЕ: ОБЩАЯ СПРАВКА</h2>
+            <p>Настоящий архив содержит сводные данные по ключевым направлениям деятельности Предприятия 3826.</p>
+            <div class="report-box">
+                <strong>Статус объекта:</strong> Частичная изоляция. <span class="status-warn">Аварийный режим.</span>
+            </div>
+        </section>
+
+        <section id="robots" class="fade-in">
+            <h2>СПРАВКА: РОБОТИЗИРОВАННЫЙ ПЕРСОНАЛ</h2>
+            <div class="report-box">
+                <strong>Модель: ВШК-69</strong><br>
+                Назначение: погрузочно-разгрузочные работы.<br>
+                Статус: <span class="status-ok">Активен</span>
+            </div>
+            <div class="report-box">
+                <strong>Модель: ВОВ-А6</strong><br>
+                Назначение: охрана периметра.<br>
+                Статус: <span class="status-err">Критический сбой</span>
+            </div>
+        </section>
+
+        <section id="tech" class="fade-in">
+            <h2>СПРАВКА: КЛЮЧЕВЫЕ ТЕХНОЛОГИИ</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Технология</th>
+                        <th>Назначение</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Коллектив 2.0</td>
+                        <td>Глобальная нейросеть</td>
+                        <td class="status-err">Сбой</td>
+                    </tr>
+                    <tr>
+                        <td>Полимер</td>
+                        <td>Энергоноситель</td>
+                        <td class="status-ok">Активен</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="survival" class="fade-in">
+            <h2>ИНСТРУКЦИЯ: ВЫЖИВАНИЕ</h2>
+            <ol style="color:#ccc;">
+                <li>Проверяйте заряд энергоячейки.</li>
+                <li>Избегайте ВОВ-А6.</li>
+                <li>При звуке граммофона — бегите.</li>
+            </ol>
+        </section>
+
+        <section id="terminal" class="fade-in">
+            <h2>ТЕРМИНАЛ: ЭМУЛЯЦИЯ СИСТЕМЫ</h2>
+            <div class="terminal">
+                <p>> <strong>LOGIN: SYSTEM_ADMIN</strong></p>
+                <p>> <strong>ACCESS GRANTED</strong></p>
+                <p>> <strong>STATUS: EMERGENCY MODE</strong></p>
+            </div>
+            <button onclick="alert('Команда выполнена.')">Выполнить STATUS</button>
+        </section>
+
+        <!-- СЕКРЕТНЫЕ ФАЙЛЫ -->
+        <section class="fade-in" style="position: relative; overflow: hidden;">
+            <h2>АРХИВ: УТЕРЯННЫЕ ДАННЫЕ</h2>
+            <p style="color: #888; font-size: 0.9rem;">Файлы повреждены. Для чтения требуется эмуляция...</p>
+
+            <div class="secret-files-grid">
+                <div class="file-card" onclick="showDoc('doc1')">
+                    <span class="file-icon">📁</span>
+                    <div class="file-name">Справка: Протокол "Аврора"</div>
+                    <div class="scan-line"></div>
+                </div>
+                <div class="file-card" onclick="showDoc('doc2')">
+                    <span class="file-icon">📁</span>
+                    <div class="file-name">Доклад: Состояние Полимера</div>
+                    <div class="scan-line"></div>
+                </div>
+                <div class="file-card" onclick="showDoc('doc3')">
+                    <span class="file-icon">📁</span>
+                    <div class="file-name">Журнал: Инцидент 3826-B</div>
+                    <div class="scan-line"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно -->
+            <div id="docModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeDoc()">&times;</span>
+                    <h3 id="modalTitle" style="color:var(--yellow); border-bottom:1px solid #444; padding-bottom:10px;">
+                        Документ</h3>
+                    <p id="modalText" style="line-height: 1.6; color:#ccc;"></p>
+                    <button class="support-btn" style="margin-top:15px; width:100%; max-width:300px;"
+                        onclick="closeDoc()">Закрыть файл</button>
+                </div>
+            </div>
+        </section>
+        <!-- КОНЕЦ ФИШКИ -->
+
+        <section class="fade-in">
+            <h2>СТАТИСТИКА: АВАРИЙНЫЕ ДАННЫЕ</h2>
+            <ul style="color:#ccc;">
+                <li>🔴 <b>142</b> случая агрессии со стороны роботов</li>
+                <li>🟡 <b>58</b> ложных срабатываний вентиляции</li>
+            </ul>
+            <p style="font-weight:bold; color:var(--red);">ВНИМАНИЕ: Связь с Центральным Управлением потеряна.</p>
+
+            <!-- Кнопка изменена: теперь ведет на zeedbeak.html, чтобы не было 404 -->
+            <button class="big-report-btn" onclick="window.location.href='zeedbeak.html'">
+                ПОДАТЬ СЕКРЕТНЫЙ РАПОРТ
+            </button>
+        </section>
+    </div>
+
+    <!-- Панель мониторинга вынесена отдельно -->
+    <section class="monitor-panel">
+        <h2 style="color: var(--red);">ПАНЕЛЬ МОНИТОРИНГА ПРЕДПРИЯТИЯ 3826</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="label">Статус реактора</span>
+                <span class="value" id="reactor-status">СТАБИЛЬНО</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Загрузка ЦП</span>
+                <span class="value" style="color:var(--green)">42%</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Роботы активны</span>
+                <span class="value">148 / 150</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Утечка полимера</span>
+                <span class="value" style="color:var(--yellow)">0.03%</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; background: #333; padding: 5px; border-radius: 4px;">
+            <div id="main-progress" style="width: 75%; height: 20px; background: var(--green); transition: width 2s;">
+            </div>
+        </div>
+        <p style="text-align:center; font-size:0.8rem; color:#666; margin-top:5px;">Процесс синхронизации с центральным
+            архивом...</p>
+    </section>
+
+    <!-- Голосовой интерфейс / Терминал -->
+    <div class="voice-interface">
+        <div class="terminal-window">
+            <div class="window-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span>SYSTEM_AI v.3.8.26</span>
+            </div>
+            <div class="console-log">
+                <p><span class="prompt">AI&gt;</span> Приветствую, сотрудник. Статус системы: НОРМА.</p>
+                <p><span class="prompt">AI&gt;</span> Загрузка данных Предприятия 3826... 10%</p>
+                <p><span class="prompt">AI&gt;</span> Обнаружены новые файлы в архиве...</p>
+                <p><span class="prompt">AI&gt;</span> Внимание: обнаружен неавторизованный доступ к сектору "Балерина".
+                </p>
+                <p><span class="prompt" style="color:var(--red)">AI&gt;</span> ТРЕВОГА. ТРЕВОГА.</p>
+                <p><span class="prompt">AI&gt;</span> ...Перезагрузка системы...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Схема предприятия -->
+    <section style="background: var(--panel); padding: 2rem; margin: 3rem 0;">
+        <h2 style="color: var(--red); text-transform: uppercase;">СХЕМА ПРЕДПРИЯТИЯ 3826</h2>
+        <pre style="color: var(--yellow); font-size: 0.8rem; line-height: 1; margin-top: 20px;">
+   ╭───────────────────────────────────────────────────────╮
+   │                                                       │
+   │  ╭──────────────╮      ╭───────────────╮             │
+   │  │   СЕКТОР А   │──────│   СЕКТОР Б    │             │
+   │  │ (Реактор)    │      │ (Лаборатория) │             │
+   │  │              │      │               │             │
+   │  │   [R]        │      │   [L]         │             │
+   │  │              │      │               │             │
+   │  ╰──────┬───────╯      ╰───────┬───────╯             │
+   │         │                    │                       │
+   │         ▼                    ▼                       │
+   │  ╭─────┴───────╮      ╭──────┴───────╮              │
+   │  │ СЕКТОР В     │──────│ СЕКТОР Г     │              │
+   │  │ (Склады)     │      │ (Архив)      │              │
+   │  │              │      │               │              │
+   │  │   [S]        │      │   [A]         │              │
+   │  │              │      │               │              │
+   │  ╰──────────────╯      ╰───────────────╯              │
+   │                                                       │
+   │                      ╭──────────────────╮             │
+   │                      │ ГЛАВНЫЙ ВХОД    │             │
+   │                      │ [X]              │             │
+   │                      ╰──────────────────╯             │
+   │                                                       │
+   ╰───────────────────────────────────────────────────────╯
+        </pre>
+        <p style="margin-top: 15px; color: #888;">
+            [R] - Реактор. [L] - Лаборатория полимеров. <br>
+            [S] - Склады вооружения. [A] - Центральный архив. <br>
+            [X] - Точка входа майора П-3.
+        </p>
+    </section>
+
+    <!-- Блок Флаг + Факты -->
+    <section class="ah-archive-section">
+        <h2 style="color: var(--red); border-left: 5px solid var(--red); padding-left: 15px;">АРХИВ ПРЕДПРИЯТИЯ 3826
+        </h2>
+        <p style="color: #888; margin-bottom: 20px;">Секретные данные об объекте «Атомное Сердце». Доступ разрешен.</p>
+
+        <div class="ussr-flag-wrapper">
+            <div class="ussr-flag">
+                <div class="hammer-and-sickle"></div>
+            </div>
+            <div class="facts-grid"></div>
+        </div>
+    </section>
+
+    <!-- Фоновые логи (скрыты за контентом) -->
+    <div id="log-wall"></div>
+
+    <footer>
+        <p id="sys-msg" style="margin:5px 0; font-family:'Courier New', monospace; color:#4caf50; font-size:0.75rem;">
+            SYSTEM READY...</p>
+        <p>«Товарищ, помни: халатность ведёт к утечке секретных данных.»</p>
+        <p style="margin-top:10px; font-size:0.8rem;">Фан-проект. Не является официальным продуктом Mundfish.</p>
+    </footer>
+
+    <!-- Подключаем скрипт -->
+    <script src="script.js"></script>
+</body>
+
+</html>

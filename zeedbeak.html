@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Обратная связь: Предприятие 3826</title>
+    <style>
+        :root {
+            --bg: #121215;
+            --panel: #22252b;
+            --text: #e0e0e0;
+            --red: #c62828;
+            --yellow: #ffcc00;
+            --border: #333;
+            --green: #4caf50;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--panel);
+            border-bottom: 4px solid var(--red);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--yellow);
+            position: relative;
+        }
+
+        /* Эффект глитча для заголовка */
+        h1::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 2px;
+            top: 0;
+            color: var(--red);
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                clip-path: inset(38% 0 51% 0);
+            }
+
+            50% {
+                transform: translate(2px, 2px);
+            }
+
+            100% {
+                clip-path: inset(44% 0 45% 0);
+                transform: translate(-2px, -2px);
+            }
+        }
+
+        .nav-links a {
+            color: var(--yellow);
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+            text-shadow: 0 0 5px var(--green);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h2 {
+            color: var(--red);
+            border-left: 5px solid var(--red);
+            padding-left: 15px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* --- СТИЛИ ДЛЯ НАМЕКА НА БАЛЕРИНУ (ТЕКСТОВЫЙ ЛОГ) --- */
+        .secret-log-entry {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(50, 0, 0, 0.4);
+            /* Темно-красный полупрозрачный фон */
+            border-top: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            text-align: center;
+            position: relative;
+            animation: pulse-subtle 4s infinite;
+        }
+
+        @keyframes pulse-subtle {
+
+            0%,
+            100% {
+                opacity: 0.8;
+                border-color: var(--red);
+            }
+
+            50% {
+                opacity: 1;
+                border-color: var(--yellow);
+                box-shadow: 0 0 15px rgba(255, 255, 0, 0.2);
+            }
+        }
+
+        .log-link {
+            color: var(--yellow);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .log-link:hover {
+            color: white;
+            transform: scale(1.05);
+            text-shadow: 0 0 10px var(--yellow), 0 0 20px white;
+        }
+
+        .log-hint {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Стили для формы */
+        .form-wrapper {
+            background: #111;
+            border: 1px dashed #444;
+            padding: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-wrapper iframe {
+            width: 100%;
+            height: 700px;
+            border: none;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--panel);
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-left: 3px solid var(--yellow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1 data-text="ПРЕДПРИЯТИЕ 3826">ПРЕДПРИЯТИЕ 3826</h1>
+            <span style="font-size:0.8em; color:#666;">Статус: Приём рапортов активен</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Архив</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>ОТПРАВИТЬ СЕКРЕТНЫЙ РАПОРТ</h2>
+
+            <p>
+                Ваши данные критически важны для стабилизации работы Предприятия.
+                Заполните форму ниже, чтобы сообщить о замеченных ошибках или предложить идею.
+            </p>
+
+            <!-- НАМЕК НА БАЛЕРИНУ (БЕЗ КАРТИНОК) -->
+            <div class="secret-log-entry">
+                <span class="log-hint">Системная заметка (не для общего доступа):</span>
+                <br>
+                <!-- Ссылка ведет на YouTube (заглушка), замени на свою страницу -->
+                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="log-link"
+                    title="Открыть секретный файл 3826-BALLET">
+                    [ФАЙЛ_НАЙДЕН] Объект "Железная Балерина" (Сектор 7)
+                </a>
+                <div class="log-hint" style="margin-top: 5px;">
+                    ⚠️ Внимание: Доступ к файлу ограничен. Требуется уровень допуска "Альфа".
+                    <br>
+                    (Ссылка ведет на внешний архив записей)
+                </div>
+            </div>
+
+            <!-- ФОРМА -->
+            <div class="form-wrapper">
+                <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSfQeRnQsI5Q-pzKAXd_AmVrDsGHqZ61xkovWYXNVm2SlO9rSw/viewform?embedded=true"
+                    width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                    Загрузка формы...
+                </iframe>
+            </div>
+
+            <p class="note">
+                ⚠️ Внимание: После нажатия кнопки «Отправить» в форме вы увидите сообщение от Google. <br>
+                Ваши данные автоматически поступят в центральный архив.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>«Молчание — враг прогресса. Делитесь информацией, чтобы мы могли устранить сбой.»</p>
+        <p style="margin-top:10px; font-size:0.8rem;">Фан-проект. Не является официальным продуктом Mundfish.</p>
+    </footer>
+
+</body>
+
+</html>
